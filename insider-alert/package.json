@@ -1,0 +1,36 @@
+{
+  "name": "insider-alert",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An interactive cybersecurity awareness pixel RPG game.",
+  "scripts": {
+    "start": "vite --host 127.0.0.1 --port 8080",
+    "serve": "vite",
+    "build": "node scripts/build-web.js && esbuild native-runtime.js --bundle --platform=browser --format=iife --target=es2020 --outfile=www/native-runtime.js",
+    "sync:android": "npm run build && cap sync android",
+    "sync:ios": "npm run build && cap sync ios",
+    "open:android": "npm run sync:android && cap open android",
+    "open:ios": "npm run sync:ios && cap open ios",
+    "assets:source": "node scripts/generate-brand-assets.js",
+    "assets:generate": "npm run assets:source && capacitor-assets generate"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.6.3",
+    "@capacitor/app": "8.1.2",
+    "@capacitor/core": "8.6.3",
+    "@capacitor/ios": "8.6.3",
+    "@capacitor/preferences": "8.0.1",
+    "@capacitor/splash-screen": "8.0.2",
+    "@capacitor/status-bar": "8.0.4"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "4.0.0",
+    "@capacitor/cli": "8.6.3",
+    "esbuild": "0.28.2",
+    "sharp": "0.35.5",
+    "vite": "^8.4.1"
+  },
+  "overrides": {
+    "tar": "^8.1.3"
+  }
+}

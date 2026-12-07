@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>INSIDER ALERT – The Trusted Employee</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="game-canvas" width="960" height="540" aria-label="INSIDER ALERT game"></canvas>
+    <section id="main-menu" class="panel menu-panel">
+      <p class="eyebrow">SECURETECH SOLUTIONS</p>
+      <h1>INSIDER ALERT</h1>
+      <h2>The Trusted Employee</h2>
+      <button id="start-button" type="button">New Game</button>
+      <button id="continue-button" type="button">Continue Game</button>
+      <button class="sound-toggle" type="button" aria-pressed="false">Sound: On</button>
+    </section>
+    <section id="pause-menu" class="panel menu-panel hidden">
+      <p class="eyebrow">GAME PAUSED</p>
+      <h1>Pause</h1>
+      <button id="resume-button" type="button">Resume</button>
+      <button id="save-button" type="button">Save Progress</button>
+      <button id="restart-button" type="button">Restart Game</button>
+      <button class="sound-toggle" type="button" aria-pressed="false">Sound: On</button>
+    </section>
+    <section id="inventory-panel" class="panel dialog-panel hidden" aria-live="polite">
+      <div class="dialog-card">
+        <p class="eyebrow">FIELD INVENTORY</p>
+        <h2>Inventory</h2>
+        <div id="inventory-list" class="inventory-list"></div>
+        <p id="inventory-content">No items collected yet.</p>
+        <button id="inventory-close-button" type="button">Close</button>
+      </div>
+    </section>
+    <section id="dialogue-panel" class="panel dialog-panel hidden" aria-live="polite">
+      <div class="dialog-card dialogue-card">
+        <p class="eyebrow" id="dialogue-kind">SECURETECH</p>
+        <h2 id="dialogue-speaker"></h2>
+        <p id="dialogue-text"></p>
+        <div id="dialogue-choices" class="dialogue-choices"></div>
+      </div>
+    </section>
+    <section id="journal-panel" class="panel dialog-panel hidden" aria-live="polite">
+      <div class="dialog-card journal-card">
+        <p class="eyebrow">MISSION RECORDS</p>
+        <h2>Mission Journal</h2>
+        <div id="journal-content" class="journal-content"></div>
+        <button id="journal-close-button" type="button">Close</button>
+      </div>
+    </section>
+    <section id="results-panel" class="panel dialog-panel hidden" aria-live="polite">
+      <div class="dialog-card results-card">
+        <p class="eyebrow">SECURETECH INCIDENT CLOSED</p>
+        <h2>Security Defender</h2>
+        <div id="results-content"></div>
+        <button id="results-close-button" type="button">Return to Office</button>
+      </div>
+    </section>
+    <aside id="hud" class="hidden" aria-live="polite">
+      <div class="hud-card">
+        <span class="hud-label">SECURETECH</span>
+        <strong id="room-name">Security Office</strong>
+        <span id="interaction-prompt" class="interaction-prompt hidden"></span>
+      </div>
+      <div class="hud-card score-card">
+        <span class="hud-label">SECURITY POINTS</span>
+        <strong id="score-value">0</strong>
+      </div>
+    </aside>
+    <section id="quest-tracker" class="quest-tracker hidden" aria-live="polite">
+      <div class="quest-header">
+        <button id="quest-tracker-toggle" class="quest-tracker-toggle" type="button" aria-expanded="true">
+          <span id="quest-title" class="quest-title"></span><span id="quest-toggle-icon">−</span>
+        </button>
+        <button id="journal-button" class="quest-journal-button" type="button">LOG</button>
+      </div>
+      <div id="quest-objectives" class="quest-objectives"></div>
+    </section>
+    <section id="navigation-widget" class="navigation-widget hidden" aria-live="polite">
+      <span id="nav-arrow" class="nav-arrow" aria-hidden="true">➤</span>
+      <span id="nav-label"></span>
+    </section>
+    <button id="minimap-toggle" class="minimap-toggle hidden" type="button" aria-label="Expand minimap" aria-expanded="false">
+      <canvas id="minimap-canvas" width="220" height="140" aria-label="Office minimap"></canvas>
+    </button>
+    <div id="mission-notification" class="mission-notification hidden" role="status" aria-live="polite"></div>
+    <p id="desktop-hint" class="desktop-hint hidden">WASD / ARROWS: MOVE · E: INTERACT · I: INVENTORY · ESC: MENU</p>
+    <p id="rotate-hint" class="rotate-hint hidden">For the best view, rotate your device to landscape.</p>
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+    <div id="touch-controls" class="touch-controls hidden" aria-label="Touch controls">
+      <div id="joystick" class="joystick" aria-label="Movement joystick" role="application">
+        <div class="joystick-ring"><div id="joystick-knob" class="joystick-knob"></div></div>
+      </div>
+      <div class="action-controls">
+        <button id="interact-button" class="touch-button interact-button" type="button">E<br><span>INTERACT</span></button>
+        <button id="inventory-button" class="touch-button" type="button">▣<br><span>ITEMS</span></button>
+        <button id="menu-button" class="touch-button" type="button">Ⅱ<br><span>MENU</span></button>
+      </div>
+    </div>
+  </main>
+
+  <script src="world.js"></script>
+  <script src="player.js"></script>
+  <script src="npc.js"></script>
+  <script src="quests.js"></script>
+  <script src="inventory.js"></script>
+  <script src="dialogue.js"></script>
+  <script src="navigation.js"></script>
+  <script src="audio.js?v=2"></script>
+  <script src="ui.js"></script>
+  <script src="game.js?v=3"></script>
+</body>
+</html>
